@@ -12,14 +12,16 @@ public class Productor extends Thread {
 
     @Override
     public void run() {
-        try{
-            for(int i = 1; i <= 10; i++){
-                buffer.put(i);
-                Thread.sleep(100);
+        try {
+            for(int i = 1; i <= numerosProducir; i++) {
+                int valor = i;
+                buffer.put(valor, nombreProductor);
+                Thread.sleep((long)(Math.random() * 5));
             }
-
-        }catch (InterruptedException e){
-            e.printStackTrace();
+            System.out.println(nombreProductor + " completo su trabajo");
+        } catch (InterruptedException e) {
+            System.out.println(nombreProductor + " fue interrumpido");
+            Thread.currentThread().interrupt();
         }
     }
 }

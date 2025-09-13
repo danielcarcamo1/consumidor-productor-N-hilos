@@ -1,19 +1,29 @@
 public class Consumidor extends Thread {
     private final Buffer buffer;
+    private final String nombreConsumidor;
+    private final int numerosConsumir;
 
-    public Consumidor(Buffer buffer) {
+    public Consumidor(Buffer buffer, String nombre, int numerosConsumir) {
         this.buffer = buffer;
+        this.nombreConsumidor = nombre;
+        this.numerosConsumir = numerosConsumir;
+        this.setName(nombre);
     }
 
     @Override
     public void run() {
         try {
-            for(int i = 1; i <= 10; i++) {
-                int valor = buffer.get();
-                Thread.sleep(150);
+            int totalConsumido = 0;
+            while (totalConsumido < numerosConsumir) {
+                int valor = buffer.get(nombreConsumidor);
+                totalConsumido++;
+                Thread.sleep((long) (Math.random() * 5));
             }
+            System.out.println(nombreConsumidor + " nombreConsumidor completo el trabajo");
+
         } catch (InterruptedException e) {
-            e.printStackTrace();
+            System.out.println(nombreConsumidor + " trabajo interrumpido");
+            Thread.currentThread().interrupt();
         }
     }
 }
